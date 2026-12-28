@@ -1,0 +1,74 @@
+// Layout measurements and breakpoints (SCSS only, compiled away)
+$bp-nav: 1100px;
+$bp-tablet: 900px;
+$bp-mobile: 720px;
+
+$navbar-h: 48px;
+$tabs-h: 36px;
+$status-h: 22px;
+$activity-w: 48px;
+$sidebar-w: 240px;
+
+@mixin below($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+// Colour tokens. Dark is VS Code Dark+ (default); light is VS Code Light+ inspired.
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1e1e1e;
+  --bg-2: #252526;
+  --sidebar: #181818;
+  --activity: #333333;
+  --activity-text: #cccccc;
+  --border: #3c3c3c;
+  --text: #d4d4d4;
+  --text-2: #858585;
+  --blue: #569cd6;
+  --cyan: #4ec9b0;
+  --green: #6a9955;
+  --yellow: #dcdcaa;
+  --orange: #ce9178;
+  --purple: #c586c0;
+  --prop: #9cdcfe;
+  --num: #b5cea8;
+  --accent: #569cd6;
+  --tab-bg: #2d2d2d;
+  --tab-active: #1e1e1e;
+  --hover: #2a2d2e;
+  --status: #007acc;
+  --status-text: #ffffff;
+  --focus: #007fd4;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-2: #f8f8f8;
+  --sidebar: #f3f3f3;
+  --activity: #2c2c2c;
+  --activity-text: #ffffff;
+  --border: #e5e5e5;
+  --text: #333333;
+  --text-2: #6e6e6e;
+  --blue: #0000ff;
+  --cyan: #267f99;
+  --green: #008000;
+  --yellow: #795e26;
+  --orange: #a31515;
+  --purple: #af00db;
+  --prop: #001080;
+  --num: #098658;
+  --accent: #0451a5;
+  --tab-bg: #ececec;
+  --tab-active: #ffffff;
+  --hover: #e8e8e8;
+  --status: #0078d4;
+  --status-text: #ffffff;
+  --focus: #0078d4;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}

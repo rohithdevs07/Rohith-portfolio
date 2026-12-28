@@ -1,0 +1,122 @@
+@use '../variables' as *;
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - #{$navbar-h} - #{$status-h});
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 72px 56px;
+  scroll-margin-top: 110px;
+}
+
+.hero__eyebrow {
+  margin: 0 0 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+}
+
+.hero__title {
+  margin: 0 0 16px;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero__accent {
+  color: var(--cyan);
+}
+
+.hero__subtitle {
+  margin: 0 0 16px;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--prop);
+}
+
+.hero__lead {
+  max-width: 56ch;
+  margin: 0 0 28px;
+  color: var(--text-2);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero__social {
+  display: flex;
+  gap: 18px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.hero__window {
+  min-width: 0;
+}
+
+.typed-code {
+  margin: 0;
+  min-height: 230px;
+  padding: 20px 22px;
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-wrap; // keeps indentation but wraps long lines instead of clipping them
+  word-break: break-word;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 2px;
+  background: var(--text);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@include below($bp-nav) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 56px 24px;
+  }
+}
+
+@include below($bp-mobile) {
+  .hero {
+    padding: 40px 18px;
+    gap: 32px;
+  }
+
+  .typed-code {
+    font-size: 12px;
+    padding: 14px;
+  }
+}
+
+.typed-code .code-line {
+  white-space: pre-wrap;
+}

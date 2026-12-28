@@ -1,0 +1,45 @@
+@use '../variables' as *;
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 56px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-2);
+  font-size: 14px;
+}
+
+.footer__brand {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footer__links {
+  display: flex;
+  gap: 20px;
+
+  a {
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.footer__copy {
+  margin: 0;
+  color: var(--text-2);
+}
+
+@include below($bp-mobile) {
+  .footer {
+    padding: 24px 18px;
+  }
+}

@@ -1,0 +1,236 @@
+@use '../variables' as *;
+
+// Workspace grid: activity bar | explorer | editor
+.workspace {
+  position: relative;
+  z-index: 1; // sits above the background glow
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  padding-top: $navbar-h;
+  padding-bottom: $status-h;
+}
+
+.activity-bar {
+  position: sticky;
+  top: $navbar-h;
+  flex: 0 0 $activity-w;
+  height: calc(100vh - #{$navbar-h} - #{$status-h});
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 8px;
+  background: var(--activity);
+}
+
+.activity-bar__btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--activity-text);
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &.is-active {
+    opacity: 1;
+    border-left-color: var(--blue);
+  }
+}
+
+.sidebar {
+  position: sticky;
+  top: $navbar-h;
+  flex: 0 0 $sidebar-w;
+  height: calc(100vh - #{$navbar-h} - #{$status-h});
+  overflow-y: auto;
+  padding: 12px 0;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar__title {
+  margin: 0 16px 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.sidebar__root {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sidebar__tree {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.sidebar__children {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+}
+
+.sidebar__file {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 16px 4px 28px;
+  border: 0;
+  background: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  &.is-active {
+    color: var(--text);
+    background: var(--tab-bg);
+  }
+}
+
+.sidebar__folder {
+  padding-left: 16px;
+  color: var(--text);
+}
+
+.sidebar__children .sidebar__file {
+  padding-left: 30px;
+}
+
+.editor {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor__content {
+  position: relative;
+}
+
+// Tabs and breadcrumb (sticky under the navbar)
+.editor-tabs {
+  position: sticky;
+  top: $navbar-h;
+  z-index: 15;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.editor-tabs__strip {
+  display: flex;
+  overflow-x: auto;
+  height: $tabs-h;
+  background: var(--tab-bg);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.editor-tab {
+  flex: 0 0 auto;
+  padding: 0 14px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &.is-active {
+    background: var(--tab-active);
+    color: var(--text);
+    box-shadow: inset 0 2px 0 var(--accent);
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 16px;
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.breadcrumb__sep {
+  opacity: 0.6;
+}
+
+// Status bar (fixed to the bottom)
+.status-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: $status-h;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  background: var(--status);
+  color: var(--status-text);
+  font-size: 12px;
+}
+
+.status-bar__group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.status-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+@include below($bp-nav) {
+  .activity-bar,
+  .sidebar {
+    display: none;
+  }
+}
+
+@include below($bp-mobile) {
+  .status-bar__item--wide {
+    display: none;
+  }
+}

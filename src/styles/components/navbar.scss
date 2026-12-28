@@ -1,0 +1,130 @@
+@use '../variables' as *;
+
+// Title bar with links, social icons and theme switch
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: $navbar-h;
+  z-index: 50;
+  background: var(--activity);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 14px;
+}
+
+.navbar__logo {
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--activity-text);
+  cursor: pointer;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.navbar__link {
+  position: relative;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font-size: 13px;
+  color: var(--activity-text);
+  opacity: 0.72;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &.is-active {
+    opacity: 1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 2px;
+      background: var(--blue);
+    }
+  }
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.navbar__menu {
+  display: none;
+}
+
+@include below($bp-nav) {
+  .navbar__menu {
+    display: inline-grid;
+  }
+
+  // Collapsed menu panel on smaller screens
+  .navbar__links {
+    position: fixed;
+    top: $navbar-h;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px;
+    background: var(--activity);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-120%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease,
+      visibility 0.35s;
+
+    &.is-open {
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .navbar__link {
+    min-height: 44px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 15px;
+  }
+}
+
+@include below($bp-mobile) {
+  .navbar__social {
+    display: none;
+  }
+}
